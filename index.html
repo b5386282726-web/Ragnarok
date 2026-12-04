@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html lang="uz" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RAGNAROKRITH — Minecraft Katalogi</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+    :root {
+      --accent: #f2a7c3;
+      --accent-strong: #e87ea8;
+      --accent-text: #2a111d;
+    }
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    .grid-bg {
+      background-image:
+        linear-gradient(to right, rgba(242, 167, 195, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(242, 167, 195, 0.08) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+    html:not(.dark) .grid-bg {
+      background-image:
+        linear-gradient(to right, rgba(168, 85, 130, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(168, 85, 130, 0.08) 1px, transparent 1px);
+    }
+    @keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes spinReverse { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+    @keyframes floatSoft { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-5px); } }
+    .orbit-1 { animation: spinSlow 22s linear infinite; }
+    .orbit-2 { animation: spinReverse 30s linear infinite; }
+    .float-1 { animation: floatSoft 4.2s ease-in-out infinite; }
+    .float-2 { animation: floatSoft 5.1s ease-in-out infinite 0.7s; }
+    .float-3 { animation: floatSoft 4.6s ease-in-out infinite 1.3s; }
+    .accent-bg { background-color: var(--accent); color: var(--accent-text); }
+    .accent-bg:hover { background-color: var(--accent-strong); }
+    .accent-text { color: var(--accent); }
+  </style>
+</head>
+<body class="bg-[#fdf8fa] text-[#241921] dark:bg-[#161016] dark:text-[#f5ecf1] transition-colors duration-300 antialiased overflow-x-hidden">
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden transition-all duration-300 opacity-0 translate-y-2">
+    <div class="flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-[#241921] dark:bg-[#2b1f29] text-white border border-pink-300/30 shadow-2xl text-sm font-medium">
+      <i data-lucide="sparkles" class="w-4 h-4 accent-text shrink-0"></i>
+      <span id="toast-msg">Tayyor!</span>
+    </div>
+  </div>
+
+  <!-- Owner Panel Side Tab -->
+  <button id="owner-tab-btn" type="button" class="fixed right-0 top-1/2 -translate-y-1/2 z-40 px-2 py-3.5 rounded-l-xl bg-[#f7e9ef] text-[#2a111d] font-bold text-[10px] tracking-widest uppercase shadow-lg border border-r-0 border-pink-300/60 hover:pr-3 transition-all flex items-center gap-1.5" style="writing-mode: vertical-rl;">
+    <span data-i18n="owner_tab">OWNER PANEL</span>
+    <i data-lucide="lock" class="w-3.5 h-3.5"></i>
+  </button>
+
+  <!-- Floating Sakura Button -->
+  <button id="sakura-fab" type="button" class="fixed right-4 bottom-5 z-40 w-12 h-12 rounded-full accent-bg shadow-xl flex items-center justify-center hover:scale-110 active:scale-95 transition-transform border border-white/30">
+    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12 2c1.4 2.2 2.2 4.1 1.3 6.2 2-.8 4.1-.4 6.2 1.1-1.9 1.6-3.7 2.5-5.9 2.2 1.1 1.9 1 4-.4 6.2-1.8-1.6-2.9-3.2-3.2-5.4-1.5 1.7-3.4 2.3-5.8 1.8.8-2.2 2-3.8 4-4.7-2.2-.8-3.5-2.4-4-4.7 2.3-.5 4.2.1 5.8 1.8.3-2.2 1.4-3.8 2-4.5z"/>
+    </svg>
+  </button>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-30 bg-[#fdf8fa]/85 dark:bg-[#161016]/85 backdrop-blur-md border-b border-pink-200/50 dark:border-white/10">
+    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-2">
+      <a href="#hero" class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl accent-bg font-extrabold text-lg flex items-center justify-center shadow-sm shrink-0">R</div>
+        <div class="truncate">
+          <div class="font-extrabold text-sm sm:text-base tracking-wide leading-none">RAGNAROKRITH</div>
+          <div data-i18n="brand_sub" class="text-[10px] sm:text-[11px] font-semibold tracking-widest uppercase text-slate-500 dark:text-pink-200/60 mt-1">MINECRAFT KATALOGI</div>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-pink-100/75">
+        <a href="#katalog" data-i18n="nav_catalog" class="hover:text-pink-600 dark:hover:text-pink-300 transition-colors">Katalog</a>
+        <a href="#yuklash" data-i18n="nav_upload" class="hover:text-pink-600 dark:hover:text-pink-300 transition-colors">Loyiha qo'shish</a>
+        <a href="#chat" data-i18n="nav_chat" class="hover:text-pink-600 dark:hover:text-pink-300 transition-colors">Umumiy chat</a>
+      </nav>
+
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <!-- 3-Language Switcher -->
+        <div id="lang-switcher" class="flex items-center bg-white dark:bg-[#231922] border border-pink-200/70 dark:border-white/10 rounded-xl p-0.5 text-[11px] font-bold">
+          <button type="button" data-lang="uz" class="lang-btn px-2 py-1 rounded-lg accent-bg transition-colors">UZB</button>
+          <button type="button" data-lang="ru" class="lang-btn px-2 py-1 rounded-lg text-slate-500 dark:text-pink-100/70 transition-colors">RUS</button>
+          <button type="button" data-lang="en" class="lang-btn px-2 py-1 rounded-lg text-slate-500 dark:text-pink-100/70 transition-colors">ENG</button>
+        </div>
+
+        <button id="compare-open-btn" type="button" class="relative p-2 rounded-xl bg-white dark:bg-[#231922] border border-pink-200/70 dark:border-white/10 hover:border-pink-400/60 transition-colors" title="Compare">
+          <i data-lucide="git-compare" class="w-4 h-4"></i>
+          <span id="compare-badge" class="hidden absolute -top-1.5 -right-1.5 w-4 h-4 rounded-full accent-bg text-[10px] font-bold flex items-center justify-center">0</span>
+        </button>
+        <button id="theme-btn" type="button" class="p-2 rounded-xl bg-white dark:bg-[#231922] border border-pink-200/70 dark:border-white/10 hover:border-pink-400/60 transition-colors" title="Theme">
+          <i data-lucide="contrast" class="w-4 h-4"></i>
+        </button>
+        <button id="mobile-nav-btn" type="button" class="md:hidden p-2 rounded-xl bg-white dark:bg-[#231922] border border-pink-200/70 dark:border-white/10" title="Menu">
+          <i data-lucide="menu" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav -->
+    <div id="mobile-nav" class="hidden md:hidden border-t border-pink-200/40 dark:border-white/10 px-4 py-3 space-y-2 bg-[#fdf8fa] dark:bg-[#1c141c]">
+      <a href="#katalog" data-i18n="nav_catalog" class="m-link block py-1.5 text-sm font-medium">Katalog</a>
+      <a href="#yuklash" data-i18n="nav_upload" class="m-link block py-1.5 text-sm font-medium">Loyiha qo'shish</a>
+      <a href="#chat" data-i18n="nav_chat" class="m-link block py-1.5 text-sm font-medium">Umumiy chat</a>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 pb-20">
+    <!-- Hero Section -->
+    <section id="hero" class="pt-8 pb-10 grid lg:grid-cols-12 gap-8 items-center">
+      <div class="lg:col-span-6 space-y-5">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-pink-500/10 border border-pink-400/25 text-xs font-semibold accent-text">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span id="hero-status-text" data-i18n="hero_status">Tizim faol · 1.21.1 qo'llab-quvvatlanadi</span>
+        </div>
+        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
+          <span data-i18n="hero_title_1">Minecraft modlari, shaderlari va plaginlari</span>
+          <span data-i18n="hero_title_2" class="accent-text">yagona katalogda</span>
+        </h1>
+        <p data-i18n="hero_desc" class="text-sm sm:text-base text-slate-600 dark:text-pink-100/70 leading-relaxed">
+          O'yin versiyasi va yuklagichni tanlang, loyihalarni taqqoslang, fayllarni yuklab oling va umumiy chatda fikr almashing.
+        </p>
+        <div class="flex flex-wrap items-center gap-3 pt-1">
+          <a href="#katalog" class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl accent-bg font-bold text-sm shadow-lg shadow-pink-500/15 transition-all">
+            <span data-i18n="hero_btn_1">RAGNAROKRITH ni ochish</span>
+            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+          </a>
+          <a href="#chat" class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-white dark:bg-[#231922] border border-pink-200/70 dark:border-white/10 hover:border-pink-400/50 font-semibold text-sm transition-all">
+            <i data-lucide="messages-square" class="w-4 h-4 accent-text"></i>
+            <span data-i18n="hero_btn_2">Umumiy chat</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Orbital Graphic Card -->
+      <div class="lg:col-span-6">
+        <div class="relative rounded-3xl border border-pink-200/60 dark:border-white/10 bg-[#211721]/95 dark:bg-[#1e151e] grid-bg h-72 sm:h-80 overflow-hidden shadow-2xl flex items-center justify-center">
+          <svg class="absolute w-64 h-64 sm:w-72 sm:h-72 text-pink-200/20 orbit-1" viewBox="0 0 200 200" fill="none">
+            <ellipse cx="100" cy="100" rx="88" ry="38" stroke="currentColor" stroke-width="1.2" transform="rotate(28 100 100)" />
+            <ellipse cx="100" cy="100" rx="88" ry="38" stroke="currentColor" stroke-width="1.2" transform="rotate(-32 100 100)" />
+          </svg>
+          <svg class="absolute w-56 h-56 sm:w-64 sm:h-64 text-pink-300/20 orbit-2" viewBox="0 0 200 200" fill="none">
+            <circle cx="100" cy="100" r="76" stroke="currentColor" stroke-width="1" stroke-dasharray="6 6" />
+          </svg>
+
+          <div class="relative z-10 w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-[#f7e7ee] text-[#a14b70] font-black text-4xl flex items-center justify-center shadow-[0_0_50px_rgba(242,167,195,0.35)] border-4 border-white/20">
+            R
+          </div>
+
+          <div class="float-1 absolute top-5 left-4 sm:left-6 px-3.5 py-1.5 rounded-full bg-[#2a1e29]/90 border border-white/15 text-white text-[11px] font-bold tracking-wider uppercase flex items-center gap-1.5 shadow-lg">
+            <span class="accent-text">✦</span> <span data-i18n="pill_1">TIZIM FAOL</span>
+          </div>
+          <div class="float-2 absolute right-4 sm:right-6 top-1/2 -translate-y-1/2 px-3.5 py-1.5 rounded-full bg-[#2a1e29]/90 border border-white/15 text-white text-[11px] font-bold tracking-wider uppercase flex items-center gap-1.5 shadow-lg">
+            <span class="accent-text">⌘</span> <span data-i18n="pill_2">YARAT · ULASH</span>
+          </div>
+          <div class="float-3 absolute bottom-5 left-5 sm:left-8 px-3.5 py-1.5 rounded-full bg-[#2a1e29]/90 border border-white/15 text-white text-[11px] font-bold tracking-wider uppercase shadow-lg">
+            <span data-i18n="pill_3">ANIME × TEXNOLOGIYA</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats -->
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 mb-12">
+      <div class="p-4 sm:p-5 rounded-2xl bg-white dark:bg-[#211720] border border-pink-200/60 dark:border-white/10">
+        <div id="stat-projects" class="text-2xl sm:text-3xl font-extrabold">6</div>
+        <div data-i18n="stat_1" class="text-xs sm:text-sm text-slate-500 dark:text-pink-100/60 mt-1">Nashrlar soni</div>
+      </div>
+      <div class="p-4 sm:p-5 rounded-2xl bg-white dark:bg-[#211720] border border-pink-200/60 dark:border-white/10">
+        <div id="stat-members" class="text-2xl sm:text-3xl font-extrabold">14</div>
+        <div data-i18n="stat_2" class="text-xs sm:text-sm text-slate-500 dark:text-pink-100/60 mt-1">Faol ishtirokchilar</div>
+      </div>
+      <div class="p-4 sm:p-5 rounded-2xl bg-white dark:bg-[#211720] border border-pink-200/60 dark:border-white/10">
+        <div id="stat-messages" class="text-2xl sm:text-3xl font-extrabold">3</div>
+        <div data-i18n="stat_3" class="text-xs sm:text-sm text-slate-500 dark:text-pink-100/60 mt-1">Chat xabarlari</div>
+      </div>
+      <div class="p-4 sm:p-5 rounded-2xl bg-white dark:bg-[#211720] border border-pink-200/60 dark:border-white/10">
+        <div class="text-2xl sm:text-3xl font-extrabold accent-text">24/7</div>
+        <div data-i18n="stat_4" class="text-xs sm:text-sm text-slate-500 dark:text-pink-100/60 mt-1">Raqamli muhit</div>
+      </div>
+    </section>
+
+    <!-- Catalog -->
+    <section id="katalog" class="py-6 space-y-5">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <h2 data-i18n="cat_title" class="text-2xl font-extrabold tracking-tight">Loyihalar katalogi</h2>
+          <p data-i18n="cat_sub" class="text-sm text-slate-500 dark:text-pink-100/60">Modlar, shaderlar va plaginlarni qidiring, yuklab oling hamda taqqoslang.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2.5">
+          <div class="relative flex-1 sm:w-64">
+            <i data-lucide="search" class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
+            <input id="search-input" type="text" data-i18n-ph="search_ph" placeholder="Loyiha qidirish..." class="w-full pl-10 pr-3.5 py-2 rounded-xl bg-white dark:bg-[#211720] border border-pink-200/70 dark:border-white/10 text-sm focus:outline-none focus:ring-2 focus:ring-pink-400" />
+          </div>
+          <select id="loader-filter" class="px-3 py-2 rounded-xl bg-white dark:bg-[#211720] border border-pink-200/70 dark:border-white/10 text-sm focus:outline-none">
+            <option value="all" data-i18n="all_loaders">Barcha yuklagichlar</option>
+            <option value="Fabric">Fabric</option>
+            <option value="Forge">Forge</option>
+            <option value="NeoForge">NeoForge</option>
+            <option value="Paper">Paper</option>
+            <option value="Iris">Iris / OptiFine</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="cat-tabs" class="flex flex-wrap gap-2">
+        <button type="button" data-cat="all" data-i18n="cat_all" class="cat-btn px-4 py-1.5 rounded-xl text-xs sm:text-sm font-semibold accent-bg">Hammasi</button>
+        <button type="button" data-cat="Mod" data-i18n="cat_mod" class="cat-btn px-4 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-[#211720] border border-pink-200/60 dark:border-white/10">Mod</button>
+        <button type="button" data-cat="Shader" data-i18n="cat_shader" class="cat-btn px-4 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-[#211720] border border-pink-200/60 dark:border-white/10">Shader</button>
+        <button type="button" data-cat="Plagin" data-i18n="cat_plugin" class="cat-btn px-4 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-[#211720] border border-pink-200/60 dark:border-white/10">Plagin</button>
+        <button type="button" data-cat="Resurspak" data-i18n="cat_pack" class="cat-btn px-4 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-[#211720] border border-pink-200/60 dark:border-white/10">Resurspak</button>
+        <button type="button" data-cat="Xarita" data-i18n="cat_map" class="cat-btn px-4 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-[#211720] border border-pink-200/60 dark:border-white/10">Xarita</button>
+      </div>
+
+      <div id="catalog-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- Upload & Community Chat -->
+    <section class="mt-12 grid lg:grid-cols-12 gap-6 items-start">
+      <!-- Upload Form -->
+      <div id="yuklash" class="lg:col-span-7 p-5 sm:p-6 rounded-3xl bg-white dark:bg-[#211720] border border-pink-200/60 dark:border-white/10 space-y-4">
+        <div>
+          <span data-i18n="up_badge" class="text-[11px] font-bold uppercase tracking-widest accent-text">Kutubxona</span>
+          <h2 data-i18n="up_title" class="text-xl sm:text-2xl font-extrabold mt-0.5">Yangi loyiha qo'shish</h2>
+        </div>
+
+        <form id="upload-form" class="space-y-3.5">
+          <div>
+            <label for="proj-name" data-i18n="f_name" class="block text-xs font-semibold text-slate-600 dark:text-pink-100/80 mb-1">Loyiha nomi</label>
+            <input id="proj-name" type="text" required data-i18n-ph="f_name_ph" placeholder="Masalan: Mening Survival Modim" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#181118] border border-pink-200/70 dark:border-white/10 text-sm focus:outline-none focus:ring-2 focus:ring-pink-400" />
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-3.5">
+            <div>
+              <label for="proj-type" data-i18n="f_type" class="block text-xs font-semibold text-slate-600 dark:text-pink-100/80 mb-1">Loyiha turi</label>
+              <select id="proj-type" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#181118] border border-pink-200/70 dark:border-white/10 text-sm focus:outline-none focus:ring-2 focus:ring-pink-400">
+                <option value="Mod">Mod</option>
+                <option value="Shader">Shader</option>
+                <option value="Plagin">Plagin</option>
+                <option value="Resurspak">Resurspak</option>
+                <option value="Xarita">Xarita</option>
+              </select>
+            </div>
+            <div>
+              <label for="proj-mc" data-i18n="f_mc" class="block text-xs font-semibold text-slate-600 dark:text-pink-100/80 mb-1">Minecraft versiyasi</label>
+              <input id="proj-mc" type="text" required placeholder="1.21.1" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#181118] border border-pink-200/70 dark:border-white/10 text-sm focus:outline-none focus:ring-2 focus:ring-pink-400" />
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-3.5">
+            <div>
+              <label for="proj-loader" data-i18n="f_loader" class="block text-xs font-semibold text-slate-600 dark:text-pink-100/80 mb-1">Yuklagich (Loader)</label>
+              <input id="proj-loader" type="text" required placeholder="Fabric, Forge, NeoForge, Paper..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#181118] border border-pink-200/70 dark:border-white/10 text-sm focus:outline-none focus:ring-2 focus:ring-pink-400" />
+            </div>
+            <div>
+              <label for="proj-ver" data-i18n="f_ver" class="block text-xs font-semibold text-slate-600 dark:text-pink-100/80 mb-1">Loyiha versiyasi</label>
+              <input id="proj-ver" type="text" required placeholder="1.0.0" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#181118] border border-pink-200/70 dark:border-white/10 text-sm focus:outline-none focus:ring-2 focus:ring-pink-400" />
+            </div>
+          </div>
+
+          <div>
+            <label for="proj-desc" data-i18n="f_desc" class="block text-xs font-semibold text-slate-600 dark:text-pink-100/80 mb-1">Tavsif</label>
+            <textarea id="proj-desc" rows="3" required data-i18n-ph="f_desc_ph" placeholder="Bu loyiha nima qiladi?" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#181118] border border-pink-200/70 dark:border-white/10 text-sm focus:outline-none focus:ring-2 focus:ring-pink-400"></textarea>
+          </div>
+
+          <div>
+            <label for="proj-file" data-i18n="f_file" class="block text-xs font-semibold text-slate-600 dark:text-pink-100/80 mb-1">Loyiha fayli</label>
+            <div class="flex items-center gap-3 p-2.5 rounded-xl bg-slate-50 dark:bg-[#181118] border border-pink-200/70 dark:border-white/10">
+              <label for="proj-file" data-i18n="f_choose" class="cursor-pointer px-3 py-1.5 rounded-lg bg-slate-200 dark:bg-white/10 hover:bg-slate-300 dark:hover:bg-white/20 text-xs font-semibold shrink-0 transition-colors">
+                Fayl tanlang
+              </label>
+              <input id="proj-file" type="file" accept=".jar,.zip,.mrpack,.mcpack,.mcaddon,.mcworld,.json" class="hidden" />
+              <span id="file-label" data-i18n="f_none" class="text-xs text-slate-500 dark:text-pink-100/60 truncate">Hech qanday fayl tanlanmagan</span>
+            </div>
+            <p data-i18n="f_hint" class="text-[11px] text-slate-500 dark:text-pink-100/50 mt-1.5">Formatlar: JAR, ZIP, MRPACK, MCPACK, MCADDON, MCWORLD, JSON.</p>
+          </div>
+
+          <div class="flex flex-wrap gap-3 pt-1">
+            <button type="submit" data-i18n="f_submit" class="px-5 py-2.5 rounded-xl accent-bg font-bold text-sm shadow-md transition-all">Kutubxonaga yuklash</button>
+            <button id="clear-form-btn" type="button" data-i18n="f_clear" class="px-5 py-2.5 rounded-xl bg-slate-100 dark:bg-white/5 hover:bg-slate-200 dark:hover:bg-white/10 border border-pink-200/50 dark:border-white/10 font-semibold text-sm transition-all">Tozalash</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Community Chat -->
+      <div id="chat" class="lg:col-span-5 p-5 sm:p-6 rounded-3xl bg-white dark:bg-[#211720] border border-pink-200/60 dark:border-white/10 flex flex-col h-[560px]">
+        <div class="flex items-center justify-between pb-3 border-b border-pink-200/40 dark:border-white/10 gap-2">
+          <div>
+            <span data-i18n="chat_badge" class="text-[11px] font-bold uppercase tracking-widest accent-text">Jonli muloqot</span>
+            <h2 data-i18n="chat_title" class="text-xl font-extrabold">Umumiy chat</h2>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="sync-status-badge" class="px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-400 text-[11px] font-semibold">Online</span>
+          </div>
+        </div>
+
+        <div class="pt-3 flex items-center gap-2">
+          <input id="chat-nick" type="text" data-i18n-ph="nick_ph" placeholder="Ismingiz (masalan: Ali)" class="w-full px-3 py-1.5 rounded-xl bg-slate-50 dark:bg-[#181118] border border-pink-200/60 dark:border-white/10 text-xs focus:outline-none focus:ring-2 focus:ring-pink-400" />
+        </div>
+
+        <div id="chat-messages" class="flex-1 overflow-y-auto py-3 space-y-2.5 pr-1"></div>
+
+        <form id="chat-form" class="pt-3 border-t border-pink-200/40 dark:border-white/10 flex gap-2">
+          <input id="chat-input" type="text" data-i18n-ph="chat_ph" placeholder="Xabar yozing..." class="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#181118] border border-pink-200/70 dark:border-white/10 text-sm focus:outline-none focus:ring-2 focus:ring-pink-400" />
+          <button type="submit" class="px-4 py-2.5 rounded-xl accent-bg font-bold text-sm shrink-0">
+            <i data-lucide="send" class="w-4 h-4"></i>
+          </button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Project Details Modal -->
+  <div id="detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
+    <div class="bg-white dark:bg-[#211720] border border-pink-200/50 dark:border-white/15 rounded-3xl max-w-lg w-full p-6 space-y-4 relative shadow-2xl">
+      <button id="detail-close" type="button" class="absolute top-4 right-4 p-2 rounded-xl hover:bg-black/5 dark:hover:bg-white/10">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+      <div class="flex items-center gap-2">
+        <span id="d-type" class="px-2.5 py-1 rounded-lg accent-bg text-xs font-bold"></span>
+        <span id="d-mc" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-white/10 text-xs font-semibold"></span>
+      </div>
+      <h3 id="d-title" class="text-2xl font-extrabold"></h3>
+      <p id="d-desc" class="text-sm text-slate-600 dark:text-pink-100/75 leading-relaxed"></p>
+      <div class="grid grid-cols-3 gap-2.5 pt-1 text-center">
+        <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-[#181118]">
+          <div data-i18n="m_loader" class="text-[10px] uppercase text-slate-400">Yuklagich</div>
+          <div id="d-loader" class="text-xs font-bold mt-0.5"></div>
+        </div>
+        <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-[#181118]">
+          <div data-i18n="m_ver" class="text-[10px] uppercase text-slate-400">Versiya</div>
+          <div id="d-ver" class="text-xs font-bold mt-0.5"></div>
+        </div>
+        <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-[#181118]">
+          <div data-i18n="m_dl" class="text-[10px] uppercase text-slate-400">Yuklashlar</div>
+          <div id="d-dl" class="text-xs font-bold mt-0.5"></div>
+        </div>
+      </div>
+      <div class="pt-2 flex justify-end gap-2">
+        <button id="d-download-btn" type="button" class="px-5 py-2.5 rounded-xl accent-bg font-bold text-sm flex items-center gap-2">
+          <i data-lucide="download" class="w-4 h-4"></i>
+          <span data-i18n="btn_download">Yuklab olish</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Compare Modal -->
+  <div id="compare-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
+    <div class="bg-white dark:bg-[#211720] border border-pink-200/50 dark:border-white/15 rounded-3xl max-w-2xl w-full p-6 space-y-4 relative shadow-2xl">
+      <button id="compare-close" type="button" class="absolute top-4 right-4 p-2 rounded-xl hover:bg-black/5 dark:hover:bg-white/10">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+      <h3 data-i18n="cmp_title" class="text-xl font-extrabold">Loyihalarni taqqoslash</h3>
+      <div id="compare-body" class="grid sm:grid-cols-2 gap-4"></div>
+    </div>
+  </div>
+
+  <!-- Owner Panel Drawer (Protected by Kryptonka07 / bunyod2012) -->
+  <div id="owner-drawer" class="fixed inset-0 z-50 hidden justify-end bg-black/60 backdrop-blur-sm">
+    <div class="w-full max-w-sm bg-white dark:bg-[#211720] h-full p-6 border-l border-pink-200/50 dark:border-white/10 flex flex-col justify-between overflow-y-auto">
+      <div>
+        <div class="flex items-center justify-between mb-6">
+          <h3 data-i18n="owner_title" class="font-extrabold text-lg">Owner Panel</h3>
+          <button id="owner-close" type="button" class="p-1.5 rounded-lg hover:bg-black/5 dark:hover:bg-white/10">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+
+        <!-- Login Form -->
+        <form id="owner-login-form" class="space-y-4">
+          <div class="p-3.5 rounded-2xl bg-pink-500/10 border border-pink-400/20 text-xs text-slate-600 dark:text-pink-100/80" data-i18n="owner_lock_msg">
+            Kirish uchun egasi logini va parolini kiriting.
+          </div>
+          <div>
+            <label for="owner-login" data-i18n="owner_login_lbl" class="block text-xs font-semibold mb-1">Login</label>
+            <input id="owner-login" type="text" required placeholder="Login" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#181118] border border-pink-200/70 dark:border-white/10 text-sm focus:outline-none focus:ring-2 focus:ring-pink-400" />
+          </div>
+          <div>
+            <label for="owner-pass" data-i18n="owner_pass_lbl" class="block text-xs font-semibold mb-1">Parol</label>
+            <input id="owner-pass" type="password" required placeholder="••••••" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#181118] border border-pink-200/70 dark:border-white/10 text-sm focus:outline-none focus:ring-2 focus:ring-pink-400" />
+          </div>
+          <button type="submit" data-i18n="owner_enter" class="w-full py-2.5 rounded-xl accent-bg font-bold text-sm shadow-md">Kirish</button>
+        </form>
+
+        <!-- Authenticated Owner Controls -->
+        <div id="owner-controls" class="hidden space-y-5">
+          <div class="flex items-center justify-between p-3 rounded-2xl bg-emerald-500/10 border border-emerald-500/25 text-xs">
+            <span class="font-bold text-emerald-400">Kryptonka07</span>
+            <button id="owner-logout-btn" type="button" data-i18n="owner_logout" class="text-rose-400 font-semibold hover:underline">Chiqish</button>
+          </div>
+
+          <div>
+            <label data-i18n="owner_color" class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Urg'u rangi</label>
+            <div class="grid grid-cols-4 gap-2">
+              <button type="button" data-accent="#f2a7c3" data-strong="#e87ea8" data-text="#2a111d" class="accent-opt h-9 rounded-xl bg-[#f2a7c3] border-2 border-white/50"></button>
+              <button type="button" data-accent="#67e8f9" data-strong="#22d3ee" data-text="#082f49" class="accent-opt h-9 rounded-xl bg-[#67e8f9] border-2 border-transparent"></button>
+              <button type="button" data-accent="#a78bfa" data-strong="#8b5cf6" data-text="#1e1b4b" class="accent-opt h-9 rounded-xl bg-[#a78bfa] border-2 border-transparent"></button>
+              <button type="button" data-accent="#6ee7b7" data-strong="#34d399" data-text="#064e3b" class="accent-opt h-9 rounded-xl bg-[#6ee7b7] border-2 border-transparent"></button>
+            </div>
+          </div>
+
+          <div>
+            <label for="status-input" data-i18n="owner_status" class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Tizim holati matni</label>
+            <input id="status-input" type="text" value="Tizim faol · 1.21.1 qo'llab-quvvatlanadi" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#181118] border border-pink-200/60 dark:border-white/10 text-xs" />
+          </div>
+
+          <!-- Cloud Sync for GitHub Pages -->
+          <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-[#181118] border border-pink-200/40 dark:border-white/10 space-y-2">
+            <label for="firebase-url" class="block text-xs font-bold">Firebase Realtime DB URL (GitHub Sync)</label>
+            <input id="firebase-url" type="url" placeholder="https://your-app-default-rtdb.firebaseio.com" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-[#211720] border border-pink-200/50 dark:border-white/10 text-xs" />
+            <button id="save-firebase-btn" type="button" class="w-full py-2 rounded-xl accent-bg font-bold text-xs">Sinxronizatsiyani ulash</button>
+            <p class="text-[10px] text-slate-500 dark:text-pink-100/50 leading-relaxed">
+              GitHub Pages statik xosting bo'lgani uchun barcha foydalanuvchilar chat va fayllarni ko'rishi uchun bepul Firebase RTDB havolasini kiriting.
+            </p>
+          </div>
+
+          <button id="reset-demo-btn" type="button" data-i18n="owner_reset" class="w-full py-2.5 rounded-xl bg-rose-500/15 text-rose-400 hover:bg-rose-500/25 font-semibold text-xs transition-colors">
+            Boshlang'ich holatga qaytarish
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const i18n = {
+        uz: {
+          owner_tab: 'OWNER PANEL',
+          brand_sub: 'MINECRAFT KATALOGI',
+          nav_catalog: 'Katalog',
+          nav_upload: "Loyiha qo'shish",
+          nav_chat: 'Umumiy chat',
+          hero_status: "Tizim faol · 1.21.1 qo'llab-quvvatlanadi",
+          hero_title_1: 'Minecraft modlari, shaderlari va plaginlari',
+          hero_title_2: 'yagona katalogda',
+          hero_desc: "O'yin versiyasi va yuklagichni tanlang, loyihalarni taqqoslang, fayllarni yuklab oling va umumiy chatda fikr almashing.",
+          hero_btn_1: 'RAGNAROKRITH ni ochish',
+          hero_btn_2: 'Umumiy chat',
+          pill_1: 'TIZIM FAOL',
+          pill_2: 'YARAT · ULASH',
+          pill_3: 'ANIME × TEXNOLOGIYA',
+          stat_1: 'Nashrlar soni',
+          stat_2: 'Faol ishtirokchilar',
+          stat_3: 'Chat xabarlari',
+          stat_4: 'Raqamli muhit',
+          cat_title: 'Loyihalar katalogi',
+          cat_sub: 'Modlar, shaderlar va plaginlarni qidiring, yuklab oling hamda taqqoslang.',
+          search_ph: 'Loyiha qidirish...',
+          all_loaders: 'Barcha yuklagichlar',
+          cat_all: 'Hammasi',
+          cat_mod: 'Mod',
+          cat_shader: 'Shader',
+          cat_plugin: 'Plagin',
+          cat_pack: 'Resurspak',
+          cat_map: 'Xarita',
+          up_badge: 'Kutubxona',
+          up_title: "Yangi loyiha qo'shish",
+          f_name: 'Loyiha nomi',
+          f_name_ph: 'Masalan: Mening Survival Modim',
+          f_type: 'Loyiha turi',
+          f_mc: 'Minecraft versiyasi',
+          f_loader: 'Yuklagich (Loader)',
+          f_ver: 'Loyiha versiyasi',
+          f_desc: 'Tavsif',
+          f_desc_ph: 'Bu loyiha nima qiladi?',
+          f_file: 'Loyiha fayli',
+          f_choose: 'Fayl tanlang',
+          f_none: 'Hech qanday fayl tanlanmagan',
+          f_hint: 'Formatlar: JAR, ZIP, MRPACK, MCPACK, MCADDON, MCWORLD, JSON.',
+          f_submit: 'Kutubxonaga yuklash',
+          f_clear: 'Tozalash',
+          chat_badge: 'Jonli muloqot',
+          chat_title: 'Umumiy chat',
+          nick_ph: 'Ismingiz (masalan: Ali)',
+          chat_ph: 'Xabar yozing...',
+          m_loader: 'Yuklagich',
+          m_ver: 'Versiya',
+          m_dl: 'Yuklashlar',
+          btn_download: 'Yuklab olish',
+          cmp_title: 'Loyihalarni taqqoslash',
+          owner_title: 'Owner Panel',
+          owner_lock_msg: 'Kirish uchun egasi logini va parolini kiriting.',
+          owner_login_lbl: 'Login',
+          owner_pass_lbl: 'Parol',
+          owner_enter: 'Kirish',
+          owner_logout: 'Chiqish',
+          owner_color: "Urg'u rangi",
+          owner_status: 'Tizim holati matni',
+          owner_reset: "Boshlang'ich holatga qaytarish",
+          btn_open: 'Ochish',
+          btn_cmp: 'Taqqoslash',
+          btn_cmp_sel: 'Tanlandi',
+          no_results: "So'rovingiz bo'yicha loyihalar topilmadi.",
+          toast_saved: 'Loyiha saqlandi! Endi hamma yuklab ola oladi.',
+          toast_dl: 'Fayl yuklab olinmoqda...',
+          toast_auth_err: 'Login yoki parol noto\'g\'ri!',
+          toast_auth_ok: 'Xush kelibsiz, Kryptonka07!'
+        },
+        ru: {
+          owner_tab: 'OWNER PANEL',
+          brand_sub: 'КАТАЛОГ MINECRAFT',
+          nav_catalog: 'Каталог',
+          nav_upload: 'Добавить проект',
+          nav_chat: 'Общий чат',
+          hero_status: 'Система активна · Поддержка 1.21.1',
+          hero_title_1: 'Моды, шейдеры и плагины Minecraft',
+          hero_title_2: 'в одном каталоге',
+          hero_desc: 'Выбирайте версию игры и загрузчик, сравнивайте проекты, скачивайте файлы и общайтесь в общем чате.',
+          hero_btn_1: 'Открыть RAGNAROKRITH',
+          hero_btn_2: 'Общий чат',
+          pill_1: 'СИСТЕМА АКТИВНА',
+          pill_2: 'СОЗДАВАЙ · ДЕЛИСЬ',
+          pill_3: 'АНИМЕ × ТЕХНОЛОГИИ',
+          stat_1: 'Публикаций',
+          stat_2: 'Участников',
+          stat_3: 'Сообщений',
+          stat_4: 'Цифровая атмосфера',
+          cat_title: 'Каталог проектов',
+          cat_sub: 'Ищите моды, шейдеры и плагины, скачивайте и сравнивайте.',
+          search_ph: 'Поиск проекта...',
+          all_loaders: 'Все загрузчики',
+          cat_all: 'Все',
+          cat_mod: 'Мод',
+          cat_shader: 'Шейдер',
+          cat_plugin: 'Плагин',
+          cat_pack: 'Ресурспак',
+          cat_map: 'Карта',
+          up_badge: 'Библиотека',
+          up_title: 'Добавление проекта',
+          f_name: 'Название проекта',
+          f_name_ph: 'Например: My Survival Mod',
+          f_type: 'Тип проекта',
+          f_mc: 'Версия Minecraft',
+          f_loader: 'Загрузчик',
+          f_ver: 'Версия проекта',
+          f_desc: 'Описание',
+          f_desc_ph: 'Что делает этот проект?',
+          f_file: 'Файл проекта',
+          f_choose: 'Выберите файл',
+          f_none: 'Файл не выбран',
+          f_hint: 'Форматы: JAR, ZIP, MRPACK, MCPACK, MCADDON, MCWORLD, JSON.',
+          f_submit: 'Загрузить в библиотеку',
+          f_clear: 'Очистить',
+          chat_badge: 'Живое общение',
+          chat_title: 'Общий чат',
+          nick_ph: 'Ваше имя (например: Алекс)',
+          chat_ph: 'Напишите сообщение...',
+          m_loader: 'Загрузчик',
+          m_ver: 'Версия',
+          m_dl: 'Скачивания',
+          btn_download: 'Скачать',
+          cmp_title: 'Сравнение проектов',
+          owner_title: 'Owner Panel',
+          owner_lock_msg: 'Введите логин и пароль владельца для входа.',
+          owner_login_lbl: 'Логин',
+          owner_pass_lbl: 'Пароль',
+          owner_enter: 'Войти',
+          owner_logout: 'Выйти',
+          owner_color: 'Цвет акцента',
+          owner_status: 'Текст статуса',
+          owner_reset: 'Сбросить данные',
+          btn_open: 'Открыть',
+          btn_cmp: 'Сравнить',
+          btn_cmp_sel: 'Выбрано',
+          no_results: 'По вашему запросу ничего не найдено.',
+          toast_saved: 'Проект сохранён! Теперь его можно скачать.',
+          toast_dl: 'Скачивание файла...',
+          toast_auth_err: 'Неверный логин или пароль!',
+          toast_auth_ok: 'Добро пожаловать, Kryptonka07!'
+        },
+        en: {
+          owner_tab: 'OWNER PANEL',
+          brand_sub: 'MINECRAFT CATALOG',
+          nav_catalog: 'Catalog',
+          nav_upload: 'Add Project',
+          nav_chat: 'Public Chat',
+          hero_status: 'System Active · 1.21.1 Supported',
+          hero_title_1: 'Minecraft mods, shaders, and plugins',
+          hero_title_2: 'in one catalog',
+          hero_desc: 'Pick your game version and loader, compare projects, download files directly, and chat with the community.',
+          hero_btn_1: 'Open RAGNAROKRITH',
+          hero_btn_2: 'Public Chat',
+          pill_1: 'SYSTEM ACTIVE',
+          pill_2: 'CREATE · SHARE',
+          pill_3: 'ANIME × TECH',
+          stat_1: 'Publications',
+          stat_2: 'Active Members',
+          stat_3: 'Chat Messages',
+          stat_4: 'Digital Vibe',
+          cat_title: 'Project Catalog',
+          cat_sub: 'Search, download, and compare mods, shaders, and plugins.',
+          search_ph: 'Search projects...',
+          all_loaders: 'All Loaders',
+          cat_all: 'All',
+          cat_mod: 'Mod',
+          cat_shader: 'Shader',
+          cat_plugin: 'Plugin',
+          cat_pack: 'Resource Pack',
+          cat_map: 'Map',
+          up_badge: 'Library',
+          up_title: 'Upload New Project',
+          f_name: 'Project Name',
+          f_name_ph: 'e.g., My Survival Mod',
+          f_type: 'Project Type',
+          f_mc: 'Minecraft Version',
+          f_loader: 'Loader',
+          f_ver: 'Project Version',
+          f_desc: 'Description',
+          f_desc_ph: 'What does this project do?',
+          f_file: 'Project File',
+          f_choose: 'Choose File',
+          f_none: 'No file selected',
+          f_hint: 'Formats: JAR, ZIP, MRPACK, MCPACK, MCADDON, MCWORLD, JSON.',
+          f_submit: 'Upload to Library',
+          f_clear: 'Clear',
+          chat_badge: 'Live Community',
+          chat_title: 'Public Chat',
+          nick_ph: 'Your nickname (e.g., Alex)',
+          chat_ph: 'Write a message...',
+          m_loader: 'Loader',
+          m_ver: 'Version',
+          m_dl: 'Downloads',
+          btn_download: 'Download',
+          cmp_title: 'Compare Projects',
+          owner_title: 'Owner Panel',
+          owner_lock_msg: 'Enter owner login and password to continue.',
+          owner_login_lbl: 'Login',
+          owner_pass_lbl: 'Password',
+          owner_enter: 'Sign In',
+          owner_logout: 'Log Out',
+          owner_color: 'Accent Color',
+          owner_status: 'Status Banner Text',
+          owner_reset: 'Reset Demo Data',
+          btn_open: 'Open',
+          btn_cmp: 'Compare',
+          btn_cmp_sel: 'Selected',
+          no_results: 'No projects matched your search.',
+          toast_saved: 'Project saved! Anyone can download it now.',
+          toast_dl: 'Downloading file...',
+          toast_auth_err: 'Invalid login or password!',
+          toast_auth_ok: 'Welcome back, Kryptonka07!'
+        }
+      };
+
+      const defaultProjects = [
+        { id: 1, name: 'Sodium Ultra UZ', type: 'Mod', mc: '1.21.1', loader: 'Fabric', ver: '0.6.0', desc: 'FPS optimizatsiya modi / Мод оптимизации FPS / FPS optimization mod.', downloads: 1420, likes: 89, liked: false, fileName: 'sodium-uz-0.6.0.jar' },
+        { id: 2, name: 'Sakura Glow Shaders', type: 'Shader', mc: '1.21.1', loader: 'Iris', ver: '2.4.1', desc: 'Pushti quyosh va suv aks ettirish shaderi / Мягкие розовые шейдеры / Soft sakura lighting shaders.', downloads: 980, likes: 112, liked: false, fileName: 'sakura-glow-2.4.1.zip' },
+        { id: 3, name: 'Toshkent RP Core', type: 'Plagin', mc: '1.20.4', loader: 'Paper', ver: '1.8.2', desc: 'RolePlay serverlar uchun iqtisodiyot plagini / Плагин экономики для RP / RP economy plugin.', downloads: 640, likes: 54, liked: false, fileName: 'toshkent-rp-1.8.2.jar' },
+        { id: 4, name: 'Create: Mexanika', type: 'Mod', mc: '1.20.1', loader: 'Forge', ver: '0.5.1', desc: 'Avtomatik mexanizmlar va poyezdlar / Механизмы и поезда / Automated factories and trains.', downloads: 1150, likes: 76, liked: false, fileName: 'create-mexanika.jar' },
+        { id: 5, name: 'Minimalist UI Pack', type: 'Resurspak', mc: '1.21.1', loader: 'Fabric', ver: '1.2.0', desc: 'Qorong\'i rejimli toza menyular / Тёмный минималистичный UI / Clean dark UI pack.', downloads: 830, likes: 63, liked: false, fileName: 'minimal-ui-1.2.0.zip' },
+        { id: 6, name: 'Samarqand Registon', type: 'Xarita', mc: '1.21.1', loader: 'NeoForge', ver: '3.0.0', desc: 'Registon maydonining 1:1 xaritasi / Карта Регистана 1:1 / 1:1 scale Registan map.', downloads: 1890, likes: 145, liked: false, fileName: 'registon-map.mcworld' }
+      ];
+
+      let currentLang = 'uz';
+      let projects = [...defaultProjects];
+      let messages = [
+        { user: 'Sardorbek', text: 'Salom! 1.21.1 uchun Sodium juda zo\'r ishlayapti.', time: '20:41' },
+        { user: 'Madina', text: 'Sakura Glow shaderini sinab ko\'ringlar!', time: '20:44' },
+        { user: 'Kryptonka07', text: 'Hammaga omad! Fayllarni yuklab olishingiz mumkin.', time: '20:47' }
+      ];
+
+      let activeCat = 'all';
+      let searchQuery = '';
+      let loaderQuery = 'all';
+      let compareIds = [];
+      let selectedFile = null;
+      let activeModalProject = null;
+      let isOwnerLoggedIn = false;
+      let firebaseUrl = 'https://ditee-f0eb3-default-rtdb.firebaseio.com';
+
+      try {
+        currentLang = localStorage.getItem('rag_lang') || 'uz';
+        firebaseUrl = localStorage.getItem('rag_fb_url') || 'https://ditee-f0eb3-default-rtdb.firebaseio.com';
+        if (firebaseUrl) document.getElementById('firebase-url').value = firebaseUrl;
+      } catch (e) {}
+
+      // BroadcastChannel for instant multi-tab sync
+      let bc = null;
+      try {
+        bc = new BroadcastChannel('ragnarokrith_sync');
+        bc.onmessage = (ev) => {
+          if (ev.data && ev.data.type === 'chat') {
+            messages.push(ev.data.payload);
+            renderChat();
+            updateStats();
+          } else if (ev.data && ev.data.type === 'project') {
+            projects.unshift(ev.data.payload);
+            renderAll();
+          }
+        };
+      } catch (e) {}
+
+      // IndexedDB for real local file Blobs
+      let db = null;
+      try {
+        const req = indexedDB.open('ragnarokrith_files_db', 1);
+        req.onupgradeneeded = (e) => {
+          const d = e.target.result;
+          if (!d.objectStoreNames.contains('projects')) d.createObjectStore('projects', { keyPath: 'id' });
+        };
+        req.onsuccess = (e) => {
+          db = e.target.result;
+          const tx = db.transaction('projects', 'readonly');
+          tx.objectStore('projects').getAll().onsuccess = (ev) => {
+            if (ev.target.result && ev.target.result.length) {
+              const saved = ev.target.result.sort((a, b) => b.id - a.id);
+              projects = [...saved, ...defaultProjects];
+              renderAll();
+            }
+          };
+        };
+      } catch (e) {}
+
+      // Firebase RTDB Sync (optional for GitHub Pages cross-device sync)
+      async function syncFromCloud() {
+        if (!firebaseUrl) return;
+        const base = firebaseUrl.replace(/\/+$/, '');
+        try {
+          const [pRes, cRes] = await Promise.all([
+            fetch(base + '/projects.json'),
+            fetch(base + '/chat.json')
+          ]);
+          if (pRes.ok) {
+            const pData = await pRes.json();
+            if (pData) {
+              const cloudProjs = Object.values(pData).sort((a, b) => b.id - a.id);
+              const existingIds = new Set(cloudProjs.map(x => x.id));
+              projects = [...cloudProjs, ...defaultProjects.filter(x => !existingIds.has(x.id))];
+            }
+          }
+          if (cRes.ok) {
+            const cData = await cRes.json();
+            if (cData) {
+              messages = Object.values(cData);
+            }
+          }
+          renderAll();
+        } catch (e) {}
+      }
+
+      function t(key) {
+        return (i18n[currentLang] && i18n[currentLang][key]) || i18n.uz[key] || key;
+      }
+
+      function applyLanguage(lang) {
+        currentLang = lang;
+        document.documentElement.lang = lang;
+        try { localStorage.setItem('rag_lang', lang); } catch (e) {}
+        document.querySelectorAll('.lang-btn').forEach(b => {
+          const active = b.dataset.lang === lang;
+          b.className = active
+            ? 'lang-btn px-2 py-1 rounded-lg accent-bg transition-colors'
+            : 'lang-btn px-2 py-1 rounded-lg text-slate-500 dark:text-pink-100/70 transition-colors';
+        });
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+          el.textContent = t(el.dataset.i18n);
+        });
+        document.querySelectorAll('[data-i18n-ph]').forEach(el => {
+          el.placeholder = t(el.dataset.i18nPh);
+        });
+        renderAll();
+      }
+
+      let toastTimer = null;
+      function showToast(text) {
+        const el = document.getElementById('toast');
+        document.getElementById('toast-msg').textContent = text;
+        el.classList.remove('hidden');
+        requestAnimationFrame(() => el.classList.remove('opacity-0', 'translate-y-2'));
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          el.classList.add('opacity-0', 'translate-y-2');
+          setTimeout(() => el.classList.add('hidden'), 300);
+        }, 2800);
+      }
+
+      function triggerRealDownload(item) {
+        let blob = null;
+        if (item.fileBlob instanceof Blob) {
+          blob = item.fileBlob;
+        } else if (item.fileDataUrl) {
+          fetch(item.fileDataUrl).then(r => r.blob()).then(b => downloadBlob(b, item.fileName || item.name + '.zip'));
+          return;
+        } else {
+          const info = `RAGNAROKRITH Project\nName: ${item.name}\nType: ${item.type}\nMinecraft: ${item.mc}\nLoader: ${item.loader}\nVersion: ${item.ver}\nDescription: ${item.desc}`;
+          blob = new Blob([info], { type: 'text/plain;charset=utf-8' });
+        }
+        downloadBlob(blob, item.fileName || (item.name + '.txt'));
+      }
+
+      function downloadBlob(blob, filename) {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
+      function renderCatalog() {
+        const grid = document.getElementById('catalog-grid');
+        const list = projects.filter(p => {
+          const matchCat = activeCat === 'all' || p.type === activeCat;
+          const matchLoader = loaderQuery === 'all' || (p.loader || '').toLowerCase().includes(loaderQuery.toLowerCase());
+          const q = searchQuery.trim().toLowerCase();
+          const matchQ = !q || p.name.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q) || (p.mc || '').includes(q);
+          return matchCat && matchLoader && matchQ;
+        });
+
+        if (!list.length) {
+          grid.innerHTML = `<div class="col-span-full p-8 text-center rounded-2xl bg-white dark:bg-[#211720] border border-pink-200/50 dark:border-white/10 text-sm text-slate-500">${t('no_results')}</div>`;
+          return;
+        }
+
+        grid.innerHTML = list.map(p => {
+          const isCompared = compareIds.includes(p.id);
+          return `
+            <article class="p-5 rounded-2xl bg-white dark:bg-[#211720] border border-pink-200/60 dark:border-white/10 hover:border-pink-400/60 transition-all flex flex-col justify-between gap-4 shadow-sm">
+              <div class="space-y-2.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="px-2.5 py-0.5 rounded-lg accent-bg text-[11px] font-bold">${p.type}</span>
+                  <div class="flex items-center gap-1.5 text-[11px] font-semibold text-slate-500 dark:text-pink-100/60">
+                    <span>${p.mc}</span>
+                    <span>•</span>
+                    <span>${p.loader}</span>
+                  </div>
+                </div>
+                <h3 class="font-extrabold text-lg leading-snug">${p.name}</h3>
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-pink-100/70 line-clamp-2">${p.desc}</p>
+              </div>
+
+              <div class="pt-3 border-t border-pink-200/40 dark:border-white/10 flex items-center justify-between gap-1.5">
+                <div class="flex items-center gap-1.5">
+                  <button type="button" data-like-id="${p.id}" class="like-btn inline-flex items-center gap-1 px-2 py-1.5 rounded-lg bg-slate-100 dark:bg-white/5 text-xs font-semibold">
+                    <i data-lucide="heart" class="w-3.5 h-3.5 ${p.liked ? 'fill-pink-400 text-pink-400' : ''}"></i>
+                    <span>${p.likes}</span>
+                  </button>
+                  <button type="button" data-cmp-id="${p.id}" class="cmp-btn px-2 py-1.5 rounded-lg text-xs font-semibold ${isCompared ? 'accent-bg' : 'bg-slate-100 dark:bg-white/5'}">
+                    ${isCompared ? t('btn_cmp_sel') : t('btn_cmp')}
+                  </button>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <button type="button" data-dl-id="${p.id}" class="quick-dl-btn p-1.5 rounded-lg accent-bg" title="${t('btn_download')}">
+                    <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                  </button>
+                  <button type="button" data-open-id="${p.id}" class="open-btn px-2.5 py-1.5 rounded-lg bg-slate-900 dark:bg-white/10 text-white text-xs font-bold">
+                    ${t('btn_open')}
+                  </button>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+        if (window.lucide) window.lucide.createIcons();
+      }
+
+      function renderChat() {
+        const box = document.getElementById('chat-messages');
+        box.innerHTML = messages.map(m => `
+          <div class="p-3 rounded-2xl bg-slate-50 dark:bg-[#181118] border border-pink-200/40 dark:border-white/5 space-y-1">
+            <div class="flex items-center justify-between text-[11px]">
+              <span class="font-bold accent-text">${m.user}</span>
+              <span class="text-slate-400">${m.time}</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-700 dark:text-pink-100/85 break-words">${m.text}</p>
+          </div>
+        `).join('');
+        box.scrollTop = box.scrollHeight;
+      }
+
+      function updateStats() {
+        document.getElementById('stat-projects').textContent = projects.length;
+        document.getElementById('stat-messages').textContent = messages.length;
+        const badge = document.getElementById('compare-badge');
+        if (compareIds.length) {
+          badge.textContent = compareIds.length;
+          badge.classList.remove('hidden');
+        } else {
+          badge.classList.add('hidden');
+        }
+      }
+
+      function renderAll() {
+        renderCatalog();
+        renderChat();
+        updateStats();
+      }
+
+      // Language Switcher
+      document.getElementById('lang-switcher').addEventListener('click', (e) => {
+        const btn = e.target.closest('.lang-btn');
+        if (btn) applyLanguage(btn.dataset.lang);
+      });
+
+      // Filters
+      document.getElementById('cat-tabs').addEventListener('click', (e) => {
+        const btn = e.target.closest('.cat-btn');
+        if (!btn) return;
+        activeCat = btn.dataset.cat;
+        document.querySelectorAll('.cat-btn').forEach(b => {
+          b.className = b.dataset.cat === activeCat
+            ? 'cat-btn px-4 py-1.5 rounded-xl text-xs sm:text-sm font-semibold accent-bg'
+            : 'cat-btn px-4 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-[#211720] border border-pink-200/60 dark:border-white/10';
+        });
+        renderCatalog();
+      });
+      document.getElementById('search-input').addEventListener('input', (e) => { searchQuery = e.target.value; renderCatalog(); });
+      document.getElementById('loader-filter').addEventListener('change', (e) => { loaderQuery = e.target.value; renderCatalog(); });
+
+      // Catalog Actions
+      document.getElementById('catalog-grid').addEventListener('click', (e) => {
+        const likeBtn = e.target.closest('.like-btn');
+        if (likeBtn) {
+          const item = projects.find(p => p.id === Number(likeBtn.dataset.likeId));
+          if (item) { item.liked = !item.liked; item.likes += item.liked ? 1 : -1; renderCatalog(); }
+          return;
+        }
+        const cmpBtn = e.target.closest('.cmp-btn');
+        if (cmpBtn) {
+          const id = Number(cmpBtn.dataset.cmpId);
+          if (compareIds.includes(id)) compareIds = compareIds.filter(x => x !== id);
+          else { if (compareIds.length >= 2) compareIds.shift(); compareIds.push(id); }
+          renderAll();
+          return;
+        }
+        const dlBtn = e.target.closest('.quick-dl-btn');
+        if (dlBtn) {
+          const item = projects.find(p => p.id === Number(dlBtn.dataset.dlId));
+          if (item) {
+            item.downloads += 1;
+            triggerRealDownload(item);
+            showToast(t('toast_dl'));
+          }
+          return;
+        }
+        const openBtn = e.target.closest('.open-btn');
+        if (openBtn) {
+          const item = projects.find(p => p.id === Number(openBtn.dataset.openId));
+          if (!item) return;
+          activeModalProject = item;
+          document.getElementById('d-type').textContent = item.type;
+          document.getElementById('d-mc').textContent = 'MC ' + item.mc;
+          document.getElementById('d-title').textContent = item.name;
+          document.getElementById('d-desc').textContent = item.desc;
+          document.getElementById('d-loader').textContent = item.loader;
+          document.getElementById('d-ver').textContent = item.ver;
+          document.getElementById('d-dl').textContent = item.downloads;
+          const m = document.getElementById('detail-modal');
+          m.classList.remove('hidden'); m.classList.add('flex');
+        }
+      });
+
+      document.getElementById('detail-close').addEventListener('click', () => {
+        const m = document.getElementById('detail-modal');
+        m.classList.add('hidden'); m.classList.remove('flex');
+      });
+      document.getElementById('d-download-btn').addEventListener('click', () => {
+        if (!activeModalProject) return;
+        activeModalProject.downloads += 1;
+        document.getElementById('d-dl').textContent = activeModalProject.downloads;
+        triggerRealDownload(activeModalProject);
+        showToast(t('toast_dl'));
+      });
+
+      // Compare Modal
+      document.getElementById('compare-open-btn').addEventListener('click', () => {
+        const items = compareIds.map(id => projects.find(p => p.id === id)).filter(Boolean);
+        if (items.length < 2) { showToast('2+'); return; }
+        document.getElementById('compare-body').innerHTML = items.map(p => `
+          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-[#181118] border border-pink-200/40 dark:border-white/10 space-y-2">
+            <span class="px-2 py-0.5 rounded accent-bg text-[10px] font-bold">${p.type}</span>
+            <h4 class="font-extrabold text-base">${p.name}</h4>
+            <div class="text-xs space-y-1 text-slate-600 dark:text-pink-100/75">
+              <div><strong>Minecraft:</strong> ${p.mc}</div>
+              <div><strong>Loader:</strong> ${p.loader}</div>
+              <div><strong>Ver:</strong> ${p.ver}</div>
+              <div><strong>DL:</strong> ${p.downloads}</div>
+            </div>
+          </div>
+        `).join('');
+        const m = document.getElementById('compare-modal');
+        m.classList.remove('hidden'); m.classList.add('flex');
+      });
+      document.getElementById('compare-close').addEventListener('click', () => {
+        const m = document.getElementById('compare-modal');
+        m.classList.add('hidden'); m.classList.remove('flex');
+      });
+
+      // File Upload
+      document.getElementById('proj-file').addEventListener('change', (e) => {
+        selectedFile = e.target.files[0] || null;
+        document.getElementById('file-label').textContent = selectedFile ? selectedFile.name : t('f_none');
+      });
+      document.getElementById('clear-form-btn').addEventListener('click', () => {
+        document.getElementById('upload-form').reset();
+        selectedFile = null;
+        document.getElementById('file-label').textContent = t('f_none');
+      });
+      document.getElementById('upload-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const fileRef = selectedFile;
+        let dataUrl = null;
+        if (fileRef && fileRef.size <= 2 * 1024 * 1024 && firebaseUrl) {
+          dataUrl = await new Promise(res => {
+            const r = new FileReader();
+            r.onload = () => res(r.result);
+            r.readAsDataURL(fileRef);
+          });
+        }
+        const newProj = {
+          id: Date.now(),
+          name: document.getElementById('proj-name').value.trim(),
+          type: document.getElementById('proj-type').value,
+          mc: document.getElementById('proj-mc').value.trim(),
+          loader: document.getElementById('proj-loader').value.trim(),
+          ver: document.getElementById('proj-ver').value.trim(),
+          desc: document.getElementById('proj-desc').value.trim(),
+          downloads: 0,
+          likes: 1,
+          liked: true,
+          fileName: fileRef ? fileRef.name : 'project-info.txt',
+          fileBlob: fileRef || null,
+          fileDataUrl: dataUrl
+        };
+        projects.unshift(newProj);
+        if (db) {
+          try {
+            const tx = db.transaction('projects', 'readwrite');
+            tx.objectStore('projects').put(newProj);
+          } catch (err) {}
+        }
+        if (bc) {
+          const { fileBlob, ...shareable } = newProj;
+          bc.postMessage({ type: 'project', payload: shareable });
+        }
+        if (firebaseUrl) {
+          try {
+            const { fileBlob, ...cloudPayload } = newProj;
+            await fetch(firebaseUrl.replace(/\/+$/, '') + '/projects.json', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(cloudPayload)
+            });
+          } catch (err) {}
+        }
+        e.target.reset();
+        selectedFile = null;
+        document.getElementById('file-label').textContent = t('f_none');
+        renderAll();
+        showToast(t('toast_saved'));
+        document.getElementById('katalog').scrollIntoView({ behavior: 'smooth' });
+      });
+
+      // Public Chat
+      document.getElementById('chat-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const input = document.getElementById('chat-input');
+        const text = input.value.trim();
+        if (!text) return;
+        const nick = document.getElementById('chat-nick').value.trim() || 'Mehmon';
+        const msg = { user: nick, text, time: new Date().toTimeString().slice(0, 5) };
+        messages.push(msg);
+        input.value = '';
+        renderChat();
+        updateStats();
+        if (bc) bc.postMessage({ type: 'chat', payload: msg });
+        if (firebaseUrl) {
+          try {
+            await fetch(firebaseUrl.replace(/\/+$/, '') + '/chat.json', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(msg)
+            });
+          } catch (err) {}
+        }
+      });
+
+      // Theme & Mobile Nav & FAB
+      document.getElementById('theme-btn').addEventListener('click', () => document.documentElement.classList.toggle('dark'));
+      document.getElementById('sakura-fab').addEventListener('click', () => document.getElementById('yuklash').scrollIntoView({ behavior: 'smooth' }));
+      document.getElementById('mobile-nav-btn').addEventListener('click', () => document.getElementById('mobile-nav').classList.toggle('hidden'));
+      document.querySelectorAll('.m-link').forEach(l => l.addEventListener('click', () => document.getElementById('mobile-nav').classList.add('hidden')));
+
+      // Owner Panel Auth (Kryptonka07 / bunyod2012)
+      const ownerDrawer = document.getElementById('owner-drawer');
+      const loginForm = document.getElementById('owner-login-form');
+      const ownerControls = document.getElementById('owner-controls');
+
+      function updateOwnerView() {
+        if (isOwnerLoggedIn) {
+          loginForm.classList.add('hidden');
+          ownerControls.classList.remove('hidden');
+        } else {
+          loginForm.classList.remove('hidden');
+          ownerControls.classList.add('hidden');
+        }
+      }
+
+      document.getElementById('owner-tab-btn').addEventListener('click', () => {
+        updateOwnerView();
+        ownerDrawer.classList.remove('hidden');
+        ownerDrawer.classList.add('flex');
+      });
+      document.getElementById('owner-close').addEventListener('click', () => {
+        ownerDrawer.classList.add('hidden');
+        ownerDrawer.classList.remove('flex');
+      });
+
+      loginForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const u = document.getElementById('owner-login').value.trim();
+        const p = document.getElementById('owner-pass').value;
+        if (u === 'Kryptonka07' && p === 'bunyod2012') {
+          isOwnerLoggedIn = true;
+          loginForm.reset();
+          updateOwnerView();
+          showToast(t('toast_auth_ok'));
+        } else {
+          showToast(t('toast_auth_err'));
+        }
+      });
+
+      document.getElementById('owner-logout-btn').addEventListener('click', () => {
+        isOwnerLoggedIn = false;
+        updateOwnerView();
+      });
+
+      document.querySelectorAll('.accent-opt').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.documentElement.style.setProperty('--accent', btn.dataset.accent);
+          document.documentElement.style.setProperty('--accent-strong', btn.dataset.strong);
+          document.documentElement.style.setProperty('--accent-text', btn.dataset.text);
+        });
+      });
+
+      document.getElementById('status-input').addEventListener('input', (e) => {
+        document.getElementById('hero-status-text').textContent = e.target.value || 'Tizim faol';
+      });
+
+      document.getElementById('save-firebase-btn').addEventListener('click', () => {
+        firebaseUrl = document.getElementById('firebase-url').value.trim();
+        try { localStorage.setItem('rag_fb_url', firebaseUrl); } catch (e) {}
+        if (firebaseUrl) {
+          syncFromCloud();
+          showToast('Firebase Sync ulandi!');
+        }
+      });
+
+      document.getElementById('reset-demo-btn').addEventListener('click', () => {
+        projects = [...defaultProjects];
+        compareIds = [];
+        renderAll();
+        showToast('OK');
+      });
+
+      applyLanguage(currentLang);
+      if (firebaseUrl) {
+        syncFromCloud();
+        setInterval(syncFromCloud, 4000);
+      }
+      if (window.lucide) window.lucide.createIcons();
+    })();
+  </script>
+</body>
+</html>
